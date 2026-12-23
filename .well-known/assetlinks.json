@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.reviewtube.walkietalkie",
+      "sha256_cert_fingerprints": [
+        "B1:D9:99:D2:35:5F:7A:B9:53:FB:43:39:C3:54:02:13:11:F2:7C:EF:87:9F:D2:C2:55:01:5B:CB:8A:3F:35:C8"
+      ]
+    }
+  }
+]
