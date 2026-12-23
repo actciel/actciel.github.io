@@ -21,12 +21,12 @@
   }
   main { width: 100%; max-width: 420px; }
   h1 { font-size: 28px; line-height: 1.35; margin: 0 0 28px; word-break: keep-all; overflow-wrap: anywhere; }
-  a { color: inherit; }
+  button { border: 0; font-family: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   .go {
-    display: block; padding: 24px 12px; border-radius: 20px;
-    background: #F26A1B; color: #fff; font-size: 30px; font-weight: 900; text-decoration: none;
+    width: 100%; padding: 24px 12px; border-radius: 20px;
+    background: #F26A1B; color: #fff; font-size: 30px; font-weight: 900;
   }
-  .install { display: inline-block; margin-top: 12px; padding: 14px; font-size: 18px; font-weight: 700; }
+  .install { margin-top: 12px; padding: 14px; font-size: 18px; font-weight: 700; background: none; color: inherit; text-decoration: underline; }
   .code { margin-top: 28px; font-size: 16px; opacity: .85; }
   .code b { display: block; margin-top: 4px; font-size: 26px; letter-spacing: 3px; user-select: all; -webkit-user-select: all; }
   [hidden] { display: none; }
@@ -35,8 +35,8 @@
 <body>
 <main>
   <h1 id="title">단체무전기</h1>
-  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.reviewtube.walkietalkie">들어가기</a>
-  <a class="install" id="install" hidden>앱이 없으면 설치하기</a>
+  <button class="go" id="go">들어가기</button>
+  <button class="install" id="install" hidden>앱이 없으면 설치하기</button>
   <p class="code" id="code" hidden>코드를 직접 넣어야 할 때<b id="digits"></b></p>
 </main>
 <script>
@@ -55,6 +55,15 @@
     } catch (e) { return ''; }
   }
 
+  // 누르면 url로 간다. 꾹 눌러도(그때는 click이 안 온다) 손을 떼면 간다.
+  function press(button, url) {
+    var long = false;
+    button.onclick = function () { location.href = url; };
+    button.oncontextmenu = function (e) { e.preventDefault(); long = true; };
+    button.ontouchstart = function () { long = false; };
+    button.ontouchend = function (e) { if (long) { e.preventDefault(); location.href = url; } };
+  }
+
   function show() {
     var token = location.hash.slice(1);
     if (!/^[A-Za-z0-9_.]{0,64}[A-Za-z0-9]{8}$/.test(token)) token = '';
@@ -70,12 +79,12 @@
     $('digits').textContent = code.slice(0, 4) + '-' + code.slice(4);
     if (android) {
       // 앱이 있으면 앱이 열리고, 없으면(또는 옛 버전이면) 스토어로 간다.
-      $('go').href = 'intent://join/' + token + '#Intent;scheme=walkietalkie;package=' + APP +
-        ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
-      $('install').href = 'market://' + query;
+      press($('go'), 'intent://join/' + token + '#Intent;scheme=walkietalkie;package=' + APP +
+        ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end');
+      press($('install'), 'market://' + query);
       $('install').hidden = false;
     } else {
-      $('go').href = web;
+      press($('go'), web);
       $('go').textContent = '플레이스토어 보기';
       $('install').hidden = true;
       $('title').textContent += ' — 안드로이드 폰에서 열어 주세요';
