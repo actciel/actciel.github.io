@@ -1,11 +1,16 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.reviewtube.walkietalkie",
       "sha256_cert_fingerprints": [
-        "B1:D9:99:D2:35:5F:7A:B9:53:FB:43:39:C3:54:02:13:11:F2:7C:EF:87:9F:D2:C2:55:01:5B:CB:8A:3F:35:C8"
+        "B1:D9:99:D2:35:5F:7A:B9:53:FB:43:39:C3:54:02:13:11:F2:7C:EF:87:9F:D2:C2:55:01:5B:CB:8A:3F:35:C8",
+        "1F:FF:DD:50:C7:27:F3:53:64:D7:32:01:E2:0E:02:51:89:63:4B:36:4A:F7:9D:81:41:D4:51:6F:A9:8A:6E:13",
+        "79:8C:5C:E2:1F:A7:3D:84:FF:D0:FD:A5:FF:E1:03:74:CA:EC:62:2F:E2:80:11:B0:CF:A4:7F:AC:EB:D5:AB:DD",
+        "78:5E:0F:67:F9:9B:CA:CE:DB:2A:F1:97:E9:5B:6A:1C:42:30:21:09:F5:EE:CF:8E:07:8C:6A:6F:97:01:88:DF"
       ]
     }
   }
